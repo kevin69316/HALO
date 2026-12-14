@@ -4,13 +4,13 @@
 
 HALO 可以用文字或语音操作 Windows、整理资料、制作文档，也能陪你听歌。R5.4 新增了通用微信助手。选一个群问“周三改到几点集合”，接着让它写一句回复、加提醒，或者把结果和消息依据整理成表格。
 
-**[下载 Windows 轻量版 · 约 291 MB](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Windows-x64-Lite-0.14.0-R5.4.zip)**　·　[R5.4 发行说明](https://github.com/kevin69316/HALO/releases/tag/v0.14.0-R5.4)　·　[文件校验清单](./SHA256SUMS.txt)　·　[可选模型分卷](https://github.com/kevin69316/HALO/releases/tag/v0.14.0-R5.4)
+**[下载 Windows 轻量版 · 约 291 MB](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Windows-x64-Lite-0.14.0-R5.4.zip)**　·　[R5.4 发行说明](https://github.com/kevin69316/HALO/releases/tag/v0.14.0-R5.4)　·　[文件校验清单](./SHA256SUMS.txt)　·　[可选模型分卷](#模型分卷直达)
 
 > **接 API 只需下载上面的 Windows 轻量版。** 完整解压，打开 `HALO\Halo.exe`，填好接口信息，点击“验证并启用 API”。普通聊天和多轮工具任务都可以直接开始，无需再逐句确认，也不需要下载 6.63 GB 的模型。
 >
-> **所有下载都在同一个发行页。** 下方的 `.001` 至 `.025` 是一个可选模型的分卷。只接 API 请直接点上面的轻量版下载链接。GitHub 的 **Code → Download ZIP** 和 **Source code** 仅含仓库说明、图片和校验文件。
+> **只需要下载当前版本。** [模型分卷](#模型分卷直达) 供本机推理使用，已导入同一模型的用户无需重复下载。请从上方链接下载程序。GitHub 的 **Code → Download ZIP** 和 **Source code** 仅含仓库说明、图片和校验文件。
 
-[只接 API 能做什么](#只接-api-能做什么) · [微信助手](#微信助手) · [新版验收](#r54-轻量版验收) · [功能展示](#功能展示) · [软件适配](#软件适配) · [模型训练与实测](#模型训练与实测) · [快速启动](#快速启动) · [接入 API](#接入-api) · [本地模型](#本地模型) · [日常使用](#日常使用) · [语音与悬浮球](#语音与悬浮球) · [数据与隐私](#数据与隐私) · [常见问题](#常见问题)
+[只接 API 能做什么](#只接-api-能做什么) · [微信助手](#微信助手) · [新版验收](#r54-轻量版验收) · [历次更新](#历次更新与验收) · [功能展示](#功能展示) · [软件适配](#软件适配) · [模型训练与实测](#模型训练与实测) · [快速启动](#快速启动) · [接入 API](#接入-api) · [本地模型](#本地模型) · [日常使用](#日常使用) · [语音与悬浮球](#语音与悬浮球) · [数据与隐私](#数据与隐私) · [常见问题](#常见问题)
 
 ## 版本功能一览
 
@@ -186,6 +186,18 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\HALO-Windows-x64-Lite-0.14.0-R5.4
 3. 对照 [校验清单](./SHA256SUMS.txt) 核验合并工具后双击运行。它会依次检查分卷、合并并复核完整 ZIP。若提示某卷缺失或损坏，补齐对应文件后重试。也可用 [分卷校验表](./PARTS-SHA256.txt) 手动检查。
 4. 确认生成 `HALO-Model-Qwen3.5-9B-R5.zip`，大小为 **6,631,975,877 字节**。已有同名 ZIP 时脚本会先验证，不会覆盖。
 
+### 模型分卷直达
+
+每列 5 卷。第一次安装请下载全部 25 卷，补下载时只选缺失或校验失败的卷。文件名中保留三位编号。
+
+| 001–005 | 006–010 | 011–015 | 016–020 | 021–025 |
+| --- | --- | --- | --- | --- |
+| [.001](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.001) | [.006](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.006) | [.011](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.011) | [.016](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.016) | [.021](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.021) |
+| [.002](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.002) | [.007](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.007) | [.012](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.012) | [.017](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.017) | [.022](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.022) |
+| [.003](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.003) | [.008](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.008) | [.013](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.013) | [.018](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.018) | [.023](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.023) |
+| [.004](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.004) | [.009](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.009) | [.014](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.014) | [.019](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.019) | [.024](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.024) |
+| [.005](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.005) | [.010](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.010) | [.015](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.015) | [.020](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.020) | [.025](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Model-Qwen3.5-9B-R5.zip.025) |
+
 ### 导入与测试
 
 在“设置 → 模型与 API → 本地模型”点击“导入本地模型 ZIP”，选择合并好的完整 ZIP。**无需解压，也不要直接选择 `.001`。** 等待文件校验和安装完成，再点“测试本机推理”。首次加载时间受硬件和驱动影响，导入失败或取消会保留原对话方式。
@@ -208,11 +220,37 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\HALO-Windows-x64-Lite-0.14.0-R5.4
 
 本机微信 4.2.1.11 已验证启动与登录提示。微信内容测试使用合成消息，包含 Windows OCR、文本附件和预制的语音转写。没有用真实聊天或向联系人发消息。未验证登录后的完整七天翻阅、真实语音录音和各家付费云账号。不同接口、硬件、客户端版本和网络下的效果可能不同。
 
+## 历次更新与验收
+
+R5.4 已包含下表各项功能。升级时只需下载当前轻量版，原有模型包仍可使用。
+
+| 版本 | 主要变化 | 可以怎样验证 |
+| --- | --- | --- |
+| R5.4 | 微信支持按话题查消息、追问、拟回复和导出。读取与 API 分析分别控制 | 先查一条群通知，展开依据，再问“后来改到几点了”。关闭 API 分析后核对处理方式 |
+| R5.3 | 普通 API 对话取消逐句审核，支持多轮工具调用。修复重启后丢失上下文，以及整理粘贴的清单时误开微信面板的问题 | 先告诉 HALO 一个临时代号，重启后在原会话追问。另开会话检查上下文是否隔离 |
+| R5.2 | 增加历史会话视图和分支，完善网易云点歌、暂停与别名，提供可选的任务微调版 | 先搜不播，再说“就放这首”，最后说“停一下”。按 `Ctrl+H` 查看操作回执 |
+
+### R5.3 轻量版验收
+
+在 Windows 11 x64 上使用空白社区版配置测试。HALO 未导入本地模型包。真实推理测试通过本机部署的 Qwen3.5-9B 提供 OpenAI 兼容接口，协议异常使用环回测试服务模拟。没有使用真实用户聊天、付费云账户或对外发送消息。
+
+| 验收范围 | 结果 |
+| --- | --- |
+| 旧版对照 | 相同 5 条输入，R5.2 弹窗 3 次、拦截 2 次、未创建目标文件。R5.3 完成 5 条，审核弹窗 0 次，文件内容核对通过 |
+| 真实模型与本机工具 | 17/17。覆盖连续对话、金额、长文、指定文件、图片文字、提醒追问、指针位置、预览引用和待办清单 |
+| 办公产物 | 分别解析 TXT、Excel、Word、PDF 和 PPT，核对正文、表格数据或幻灯片文字 |
+| 安装与升级 | 从 ZIP 解压运行，验证初次配置、重启、切换会话、切换服务与 R5.2 升级 |
+| 回归检查 | 377 项自动测试，另有 4 项 Windows 窗口测试和 234 项原生组件检查，均通过 |
+
+这些结果适用于本次用例。未逐一实测各家云账户，服务端限流、额度或模型能力仍可能影响任务。
+
+R5.2 的训练过程、各类题目得分、语音与媒体测试见下节。不同版本的检查项目有重叠，不能将通过数直接相加。
+
 ## 模型训练与实测
 
-R5.4 更新了应用、微信读取和分析流程，沿用已有模型。下表保留 R5.2 的训练配置和原始评测结果。
+R5.4 更新了应用、微信读取和分析流程，沿用已有模型。下表保留 R5.2 的训练配置和原始评测结果。外接 API 使用的是服务商提供的模型，这些训练成绩只对应本地模型。
 
-**R5.2 的定位**　这是面向 HALO 桌面任务的可选 LoRA 微调。新盲测中，工具调用与依据回执作答提升最明显，但旧题中的回执判断出现退步。应用内的 20 项对照测试两版都通过了 18 项。因此，首次使用仍建议先用 **Qwen 原版**。
+**R5.2 微调版的定位**　这是面向 HALO 桌面任务的可选 LoRA 微调。新盲测中，工具调用与依据回执作答提升最明显，但旧题中的回执判断出现退步。应用内的 20 项对照测试两版都通过了 18 项。因此，首次使用仍建议先用 **Qwen 原版**。
 
 ### 训练了什么
 
@@ -311,6 +349,17 @@ R5.4 更新了应用、微信读取和分析流程，沿用已有模型。下表
 ### 简报、待办和物流
 
 查看“完整报告”“待办”“当天总结”“一周总结”和“核对记录”，可以按项目筛选。物流记录出现时才显示货物相关内容。开启“自动核对官方物流”后，可信运单号会交给承运商官网。物流轨迹与现场收货分别记录，承运商显示签收不能证明指定地点已经收到货物。
+
+**从聊天到跟进清单**　例如同一件事分散在采购群、发货群和现场群中，可以按下面的顺序核对。
+
+| 先问什么 | 需要核实什么 | 下一步 |
+| --- | --- | --- |
+| “这周哪些事还等我回复或跟进？” | 先看最近核对时间、读取缺口和未处理的附件，再核对负责人、截止时间和谁需要催办 | 对没有明确分工的条目标注待确认，给确定的事项加提醒 |
+| “厂家说已经发货，现场收到没有？” | 分别看厂家通知、承运商轨迹和现场确认，核实批次是否相同 | 官网无法自动查询时，从货物卡片打开承运商页面手动核实。缺少现场回执时保留未确认状态 |
+| “把还没到的这批货写成一条催办消息。” | 先限定目标会话，核对产品、数量、日期和收件人，删去没有依据的承诺 | 修改草稿后复制，或打开正确的微信会话并逐条确认发送 |
+| “把结果导出成 Excel。” | 分清需要的是项目台账还是单次问答，核对导出文件中的时间、范围和来源 | 只在需要时导出。分享前检查摘录中是否含私人信息 |
+
+没有安装本机大模型时，后台可用文字规则和 OCR 初筛。待核对项需要回看原文。开启微信 API 分析后，可以针对已读消息主动提问。
 
 ### 文件、提醒和音乐
 
