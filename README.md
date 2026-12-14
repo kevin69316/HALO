@@ -4,13 +4,24 @@
 
 HALO 可以用文字或语音操作 Windows、整理资料、制作文档，也能陪你听歌。R5.4 新增了通用微信助手。选一个群问“周三改到几点集合”，接着让它写一句回复、加提醒，或者把结果和消息依据整理成表格。
 
-**[下载 Windows 轻量版 · 约 291 MB](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Windows-x64-Lite-0.14.0-R5.4.zip)**　·　[R5.4 发行说明](https://github.com/kevin69316/HALO/releases/tag/v0.14.0-R5.4)　·　[文件校验清单](./SHA256SUMS.txt)　·　[可选模型分卷](https://github.com/kevin69316/HALO/releases/tag/v0.14.0-R5.2)
+**[下载 Windows 轻量版 · 约 291 MB](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/HALO-Windows-x64-Lite-0.14.0-R5.4.zip)**　·　[R5.4 发行说明](https://github.com/kevin69316/HALO/releases/tag/v0.14.0-R5.4)　·　[文件校验清单](./SHA256SUMS.txt)　·　[可选模型分卷](https://github.com/kevin69316/HALO/releases/tag/v0.14.0-R5.4)
 
 > **接 API 只需下载上面的 Windows 轻量版。** 完整解压，打开 `HALO\Halo.exe`，填好接口信息，点击“验证并启用 API”。普通聊天和多轮工具任务都可以直接开始，无需再逐句确认，也不需要下载 6.63 GB 的模型。
 >
-> 请从 **Assets** 下载运行包。GitHub 的 **Code → Download ZIP** 和 **Source code** 仅含仓库说明、图片和校验文件。
+> **所有下载都在同一个发行页。** 下方的 `.001` 至 `.025` 是一个可选模型的分卷。只接 API 请直接点上面的轻量版下载链接。GitHub 的 **Code → Download ZIP** 和 **Source code** 仅含仓库说明、图片和校验文件。
 
 [只接 API 能做什么](#只接-api-能做什么) · [微信助手](#微信助手) · [新版验收](#r54-轻量版验收) · [功能展示](#功能展示) · [软件适配](#软件适配) · [模型训练与实测](#模型训练与实测) · [快速启动](#快速启动) · [接入 API](#接入-api) · [本地模型](#本地模型) · [日常使用](#日常使用) · [语音与悬浮球](#语音与悬浮球) · [数据与隐私](#数据与隐私) · [常见问题](#常见问题)
+
+## 版本功能一览
+
+| 功能 | 可以这样用 |
+| --- | --- |
+| API 对话与工具 | 接入 OpenAI 兼容接口或 Anthropic Messages。普通对话不逐句审核，支持连续追问、文件处理、技能与工具调用 |
+| 微信助手 | 从已读取的消息里查找信息、核对来源、追问、写回复和加提醒。也能按项目查看待办、简报和物流进度 |
+| 文档与表格 | 处理 Excel、Word、PDF 和 PowerPoint 文件。导出微信问答时可选 Excel、Word 或 PDF |
+| 历史会话 | 按 `Ctrl+H` 查看时间线、节点画布或双栏视图，搜索工具回执，从某轮对话继续或新建分支 |
+| 音乐与语音 | 网易云音乐优先用已登录的桌面客户端，支持点歌、别名、搜索和暂停。单击金色悬浮球展开迷你对话，可用键盘或语音输入 |
+| 可选本地推理 | 沿用 Qwen3.5 9B R5 基座，可切换到 R5.2 任务微调。已导入同一模型包的用户无需重新下载 |
 
 ## 只接 API 能做什么
 
@@ -170,8 +181,8 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\HALO-Windows-x64-Lite-0.14.0-R5.4
 
 ### 下载与合并
 
-1. 在 [R5.2 发行页](https://github.com/kevin69316/HALO/releases/tag/v0.14.0-R5.4) 展开 **Assets**，下载 `HALO-Model-Qwen3.5-9B-R5.zip.001` 至 `.025`，共 **25 卷**。如列表未展开，请点击显示全部附件。
-2. 下载 [Merge-HALO-Model.cmd](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.2/Merge-HALO-Model.cmd)，和所有分卷放在同一个空文件夹。避免浏览器给文件名添加 `(1)`。建议用 NTFS 磁盘，分卷、合并与导入在同一盘时预留约 **21 GB**。如果用户资料在另一块盘，请为该盘另留至少 7 GB。
+1. 在 [统一发行页](https://github.com/kevin69316/HALO/releases/tag/v0.14.0-R5.4) 展开 **Assets**，下载 `HALO-Model-Qwen3.5-9B-R5.zip.001` 至 `.025`，共 **25 卷**。如列表未展开，请点击显示全部附件。
+2. 下载 [Merge-HALO-Model.cmd](https://github.com/kevin69316/HALO/releases/download/v0.14.0-R5.4/Merge-HALO-Model.cmd)，和所有分卷放在同一个空文件夹。避免浏览器给文件名添加 `(1)`。建议用 NTFS 磁盘，分卷、合并与导入在同一盘时预留约 **21 GB**。如果用户资料在另一块盘，请为该盘另留至少 7 GB。
 3. 对照 [校验清单](./SHA256SUMS.txt) 核验合并工具后双击运行。它会依次检查分卷、合并并复核完整 ZIP。若提示某卷缺失或损坏，补齐对应文件后重试。也可用 [分卷校验表](./PARTS-SHA256.txt) 手动检查。
 4. 确认生成 `HALO-Model-Qwen3.5-9B-R5.zip`，大小为 **6,631,975,877 字节**。已有同名 ZIP 时脚本会先验证，不会覆盖。
 
