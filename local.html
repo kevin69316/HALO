@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本地模型 · HALO Community</title><meta name="description" content="HALO Community R5.4，Windows 桌面 AI 助手。试用微信分析、节点画布与悬浮球演示，了解如何接入 API 或本地模型。">
+<link rel="icon" href="halo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="screens.css">
+<script>try{if(sessionStorage.getItem("halo-light")==="1")document.documentElement.className="light"}catch{}</script></head>
+<body data-page="local"><svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3v18l16-9Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+
+<symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5a9 9 0 1 0 10.5 10.5Z"/></symbol>
+<symbol id="pause2" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM5 16H3V3h12v2"/></symbol>
+<symbol id="project" viewBox="0 0 24 24"><path d="M7 6H4v15h16V6h-3M8 3h8v5H8ZM8 14l3 3 5-6"/></symbol>
+<symbol id="canvas" viewBox="0 0 24 24"><path d="M3 9h6v6H3ZM15 3h6v6h-6ZM15 15h6v6h-6ZM9 12h3m3-6h-3v12h3"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M9 18V6l11-3v12M9 18a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0M20 15a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0"/></symbol>
+<symbol id="local" viewBox="0 0 24 24"><path d="M5 5h14v14H5ZM9 9h6v6H9ZM8 2v3m8-3v3M8 19v3m8-3v3M2 8h3m-3 8h3m14-8h3m-3 8h3"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1-1-10A6.5 6.5 0 0 1 18.5 10 4.5 4.5 0 1 1 18 19Z"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 1 6 0v5a3 3 0 1 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M4 6v6h6M4 12a8 8 0 1 1 3 6"/></symbol>
+<symbol id="message" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4ZM8 9h8m-8 4h5"/></symbol>
+<symbol id="parcel" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M8 4l9 5"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6m-6 4h4"/></symbol>
+<symbol id="safe" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 6 4 9 8 11 4-2 8-5 8-11V5ZM8 12l3 3 5-6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 15l5 6"/></symbol></defs></svg>
+<header><div class="wrap head"><a href="index.html" class="brand"><img src="halo.svg" alt="">HALO <small>COMMUNITY</small></a>
+<nav id="nav" aria-label="网站导航"><a href="index.html">产品概览</a><a href="project.html" class="active" aria-current="page">功能体验</a><a href="guide.html">使用指南</a><button data-film="0">观看宣传片</button></nav>
+<div class="tools"><button id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg aria-hidden="true"><use href="#sun"/></svg></button><a class="git" href="https://github.com/kevin69316/HALO" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a><button id="openNav" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button></div></div></header><main><div class="wrap"><div class="tabs" aria-label="功能分类"><a href="project.html" ><svg aria-hidden="true"><use href="#project"/></svg><span>微信项目跟进</span></a><a href="canvas.html" ><svg aria-hidden="true"><use href="#canvas"/></svg><span>节点画布</span></a><a href="music.html" ><svg aria-hidden="true"><use href="#music"/></svg><span>桌角悬浮球</span></a><a href="local.html" aria-current="page"><svg aria-hidden="true"><use href="#local"/></svg><span>本地模型</span></a></div>
+<section class="case">
+<article class="pitch">
+<div class="eyebrow"><i></i>04　/　LOCAL AI</div>
+<h1>让模型<br>在本机运行。</h1><p>在本机使用 Qwen3.5-9B，或接入你选择的云端服务。先选好处理方式，再把任务交给 HALO。</p>
+<div class="prompt"><span><svg aria-hidden="true"><use href="#mic"/></svg></span><p id="example">读取工作目录里的清点表.txt，只告诉我数量。</p><button class="copyPrompt" aria-label="复制示例指令" title="复制示例指令"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+<div class="case-actions"><button class="watch" data-film="45"><svg aria-hidden="true"><use href="#play"/></svg>片中演示 <em>00:45</em></button><a href="#how">使用方法 ↓</a></div></article>
+<div class="playground"><div class="console"><div class="console-head"><img src="halo.svg" alt=""><b>模型与 API</b><small>交互演示</small></div>
+<div class="engine-switch" role="group" aria-label="选择演示模式"><button data-model="api" aria-pressed="false"><svg aria-hidden="true"><use href="#cloud"/></svg>云端 API</button><button data-model="local" aria-pressed="true"><svg aria-hidden="true"><use href="#local"/></svg>本地模型</button></div>
+<div id="chip" class="chip"><img id="processor" src="media/chip.jpg" alt="Qwen3.5-9B 本地模型芯片"></div>
+<div class="privacy" aria-live="polite"><svg aria-hidden="true"><use href="#safe"/></svg><div><b id="modelTitle">本机推理</b><p id="modelNote">在本机运行对话模型。查物流或调用在线语音仍需联网。</p></div></div></div></div></section>
+<section class="instructions" id="how"><div class="sectionHead"><h2>使用方法</h2><div></div><a href="project.html">微信项目跟进 <svg aria-hidden="true"><use href="#next"/></svg></a></div>
+<ol><li><small>01</small><div><h3>获取模型</h3><p>在发布页查看模型分卷及合并说明。轻量运行包不含对话模型，已有 R5 模型可继续使用。</p></div></li><li><small>02</small><div><h3>导入并验证</h3><p>按 Ctrl + , 打开「模型与 API」，导入合并后的模型 ZIP，再点「测试本机推理」。</p></div></li><li><small>03</small><div><h3>选择任务模式</h3><p>在本机模型中按需切换 Qwen 原版或 HALO 任务微调。联网查询和第三方语音仍需要网络。</p></div></li></ol></section></div></main><footer class="wrap"><span>HALO COMMUNITY　·　WINDOWS x64</span><a href="guide.html">使用指南 <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer><dialog id="viewer" aria-label="HALO 宣传片"><div class="drawer">
+<div class="top"><div><small>HALO　/　R5.2 演示</small><h3>你的 Windows 桌面 AI 助手</h3></div><button id="cc" aria-pressed="false" title="开启或关闭 HALO 回复字幕">字幕</button><button id="exit" aria-label="关闭宣传片"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+<video id="film" preload="none" playsinline controls poster="media/cover.jpg" src="media/halo.mp4" aria-label="HALO 光球版宣传片"></video>
+<div id="jump" aria-label="跳到指定章节"><button data-seek="0"><small>00:00</small>开场</button><button data-seek="8"><small>00:08</small>光球唤醒</button><button data-seek="16"><small>00:16</small>项目跟进</button><button data-seek="26"><small>00:26</small>节点画布</button><button data-seek="36"><small>00:36</small>点歌</button><button data-seek="45"><small>00:45</small>模型</button><button data-seek="53"><small>00:53</small>片尾</button></div><p id="videoError" hidden>浏览器无法播放此视频。<a href="media/halo.mp4">用本机播放器打开</a></p></div></dialog><script type="application/json" id="cues">[[14.31, 15.41, "我在。"], [21.08, 25.543, "清单已更新。主材已发货，现场签收还没确认。"], [32.71, 34.499, "我把改动标出来了。"], [43.67, 44.772, "已暂停。"], [46.82, 48.825, "已切换到本地模型。"]]</script><script src="app.js"></script><script src="experience.js"></script></body></html>
