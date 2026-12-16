@@ -21,4 +21,4 @@ Windows 中文桌面助手。按项目整理对话和资料，查表、做文档
 
 ![R5.6 项目办公区，使用模拟仓库资料查表](docs/images/office.png)
 
-本版在 Windows 11 x64 验证。桌面协作、微信和媒体控制等需要 .NET 8 桌面运行时 x64。[适配范围与隐私](docs/GUIDE.md) · [模型与训练结果](docs/MODEL.md) · [发行页](https://github.com/kevin69316/HALO/releases/latest)
+本版在 Windows 11 x64 验证。桌面协作、微信和媒体控制等需要 .NET 8 桌面运行时 x64。[微软已于 2026 年 11 月 10 日停止支持 .NET 8](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)；仅安装 .NET 10 时，相关功能尚未验证。[适配范围与隐私](docs/GUIDE.md) · [模型与训练结果](docs/MODEL.md) · [发行页](https://github.com/kevin69316/HALO/releases/latest)
